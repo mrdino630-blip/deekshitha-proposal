@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Deekshitha ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#3d1b6d,#120c2c 40%,#000 100%);
+background-size:200% 200%;
+animation:bgMove 8s ease-in-out infinite alternate;
+color:white;
+}
+
+.card{
+width:90%;
+max-width:420px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+text-align:center;
+box-shadow:0 0 25px rgba(255,105,180,.4);
+z-index:10;
+}
+
+h1{
+font-size:34px;
+margin-bottom:20px;
+color:#ff7bbf;
+}
+
+p{
+font-size:18px;
+line-height:30px;
+}
+
+button{
+margin-top:25px;
+padding:14px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+background:#ff3d8d;
+color:white;
+cursor:pointer;
+}
+
+.hide{
+display:none;
+}.heart{
+position:fixed;
+font-size:24px;
+color:#ff5ca8;
+animation:float 8s linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(110vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+@keyframes bgMove{
+@keyframes popup{
+
+0%{
+opacity:0;
+transform:scale(.7);
+}
+
+100%{
+opacity:1;
+transform:scale(1);
+}
+
+}
+0%{
+background-position:0% 0%;
+}
+
+100%{
+background-position:100% 100%;
+}
+
+}@keyframes popup{
+
+0%{
+opacity:0;
+transform:scale(.7);
+}
+
+100%{
+opacity:1;
+transform:scale(1);
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="card" id="page1">
+
+<h1>Hey Deekshitha ❤️</h1>
+
+<p>
+
+I made something special only for you.
+
+Please read till the end...
+
+</p>
+
+<button onclick="nextPage()">
+
+Continue 🌹
+
+</button>
+
+</div><div class="card hide" id="page2">
+
+<h1>Dear Deekshitha ❤️</h1>
+
+<p id="message"></p>
+
+<button onclick="showProposal()">
+
+Continue 💖
+
+</button>
+
+</div>
+
+<div class="card hide" id="page3">
+
+<h1>💍</h1>
+
+<p style="font-size:24px;font-weight:bold;">
+
+Will You Be My Forever?
+
+❤️
+
+</p>
+
+<div style="margin-top:25px;">
+
+<button onclick="yesClick()">
+
+YES ❤️
+
+</button>
+<button id="noBtn"
+style="background:#666;position:fixed;"
+onclick="moveNo()"
+ontouchstart="moveNo()">
+NO 💔
+</button>
+
+
+
+}
+
+NO 💔
+
+</button>
+
+</div>
+
+</div>
+
+<div class="card hide" id="page4">
+
+<h1>❤️ Thank You ❤️</h1>
+
+<p>
+
+You just made my world brighter.
+
+I promise to respect you.
+
+I promise to care for you.
+
+I Love You,
+
+Deekshitha ❤️
+
+Forever.
+
+</p>
+
+<h2>
+
+— Dinesh ❤️
+
+</h2>
+
+</div>
+
+<script>
+
+const text = `
+
+Manam inka live lo kalavakapoyina...
+
+Mana calls...
+
+Mana chats...
+
+Mana laughs...
+
+Ivanni naaku chala special.
+
+Nuvvu message chesina prati sari
+
+naa face meedha smile vasthundi.
+
+Nenu perfect person kaakapovachu...
+
+Kaani ninnu respect chestha.
+
+Ninnu care chestha.
+
+Anduke...
+
+Oka question adagali...
+
+❤️
+
+`;
+
+let i = 0;function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById("message").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,35);
+
+}
+
+}
+
+function nextPage(){
+
+document.getElementById("page1").classList.add("hide");
+
+document.getElementById("page2").classList.remove("hide");
+
+typeWriter();
+
+}
+
+function showProposal(){
+
+document.getElementById("page2").classList.add("hide");
+
+document.getElementById("page3").classList.remove("hide");
+
+}
+
+function yesClick(){
+
+document.getElementById("page3").classList.add("hide");
+
+document.getElementById("page4").classList.remove("hide");
+
+for(let j=0;j<120;j++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(Math.random()*4+4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),8000);
+
+}
+
+}
+
+function moveNo() {
+
+const btn = document.getElementById("noBtn");
+
+btn.style.position = "fixed";
+
+const maxX = window.innerWidth - btn.offsetWidth;
+const maxY = window.innerHeight - btn.offsetHeight;
+
+const x = Math.random() * maxX;
+const y = Math.random() * maxY;
+
+btn.style.left = x + "px";
+btn.style.top = y + "px";
+
+}
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=(Math.random()*4+5)+"s";
+
+document.getElementById("hearts").appendChild(h);
+
+setTimeout(()=>h.remove(),9000);
+
+},500);
+
+</script>
+<audio id="bgMusic" loop>
+    <source src="Heeriye.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('bgMusic').play()"
+style="position:fixed;top:20px;right:20px;padding:10px 15px;border:none;border-radius:50px;background:#ff3d8d;color:white;">
+🎵 Play Music
+</button>
+<body>
+
+</html>
